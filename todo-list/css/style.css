@@ -1,0 +1,262 @@
+/* PROJET 3 : TO-DO LIST */
+
+
+:root {
+  --couleur: #9a4a0c;
+  --couleur-claire: #fdf0e2;
+  --fond: #f5f7fa;
+  --blanc: #ffffff;
+  --texte: #1f2937;
+  --texte-doux: #5b6472;
+  --bordure: #d9dee7;
+  --erreur: #b3261e;
+  --succes: #14714f;
+  --ombre: 0 4px 16px rgba(31, 41, 55, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--couleur);
+  outline-offset: 3px;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blanc);
+  text-decoration: none;
+  background-color: var(--couleur);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bouton:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+.bloc {
+  padding: 1.5rem;
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+}
+
+.banniere {
+  padding: 1.5rem 5% 3.5rem;
+  text-align: center;
+  color: #ffffff;
+  background-image:
+    linear-gradient(rgba(110, 50, 5, 0.78), rgba(110, 50, 5, 0.78)),
+    url("../images/banniere.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.retour {
+  display: block;
+  width: fit-content;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.banniere h1 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+.banniere p {
+  font-size: 1.15rem;
+}
+
+.page {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 5% 3rem;
+}
+
+.ajout label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.ajout-ligne {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ajout input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  border: 1px solid #8a94a6;
+  border-radius: 8px;
+}
+
+.ajout .invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  color: var(--erreur);
+}
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.resume strong {
+  font-size: 1.6rem;
+  color: var(--couleur);
+}
+
+.filtres {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.filtre {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--couleur-claire);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filtre:hover {
+  text-decoration: underline;
+}
+
+.filtre.actif {
+  color: var(--blanc);
+  background-color: var(--couleur);
+}
+
+.liste {
+  list-style: none;
+}
+
+.tache {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.tache label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.tache input {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--couleur);
+}
+
+.texte-tache {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.terminee .texte-tache {
+  color: var(--texte-doux);
+  text-decoration: line-through;
+}
+
+.supprimer {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: var(--erreur);
+  background-color: transparent;
+  border: 1px solid var(--erreur);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.supprimer:hover {
+  color: var(--blanc);
+  background-color: var(--erreur);
+}
+
+.message-vide {
+  padding-top: 1rem;
+  text-align: center;
+  color: var(--texte-doux);
+}
+
+.pied {
+  margin-top: auto;
+  padding: 1.5rem 5%;
+  text-align: center;
+  color: var(--blanc);
+  background-color: var(--texte);
+}
+
+@media (max-width: 480px) {
+  .filtres {
+    width: 100%;
+  }
+
+  .filtre {
+    flex: 1;
+    padding: 0.5rem 0.2rem;
+  }
+}

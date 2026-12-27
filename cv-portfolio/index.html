@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV et portfolio d'Islem Jouini, étudiante en L2 BIS à l'ESEN.">
+  <title>Islem Jouini | CV</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body id="accueil">
+
+
+
+  <header class="entete">
+    <a class="retour" href="../index.html">Accueil</a>
+    <nav class="navigation" aria-label="Sections du CV">
+      <a href="#presentation">Présentation</a>
+      <a href="#formation">Formation</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#associations">Associations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" id="bouton-theme" class="bouton-theme">Mode sombre</button>
+  </header>
+
+  <img class="couverture" src="images/couverture.jpg" alt="Bureau en bois avec un ordinateur portable" width="1600" height="700">
+
+  <main class="page">
+
+    <section class="presentation" id="presentation">
+      <img class="photo" src="images/497af782-a8b3-4e8e-b9ec-d0f6c5631d4c.jpg" alt="Portrait d'Islem Jouini" width="400" height="400">
+      <div>
+        <h1>Islem Jouini</h1>
+        <p class="titre">Étudiante en L2 BIS Informatique de Gestion</p>
+        <p class="a-completer">Étudiante en informatique de gestion, je m'intéresse à la création d'applications web utiles. J'aime comprendre ce que l'utilisateur attend, puis le traduire en fonctionnalités claires et simples à utiliser.</p>
+      </div>
+    </section>
+
+    <section class="rubrique" id="formation">
+      <h2>Formation</h2>
+      <article class="bloc">
+        <h3>L2 BIS Informatique de Gestion</h3>
+        <p>École Supérieure de l'Économie Numérique (ESEN), Manouba</p>
+        <p class="date">2026-2027, en cours</p>
+      </article>
+      <article class="bloc">
+        <h3>Baccalauréat</h3>
+        <p class="a-completer">À2024–2025</p>
+      </article>
+    </section>
+
+    <section class="rubrique" id="experiences">
+      <h2>Expériences et stages</h2>
+      <article class="bloc">
+        <p class="a-completer">Baccalauréat:Obtenu pour l'année scolaire 2024–2025.<br>ESEN Manouba:Entrée en L2 BIS Informatique de Gestion.<br>Vente saisonnière:Le Bosphore, en boutique : conseil et contact client.<br>Stage web:Microzed Solution : l'application StudyBuddy.<br>Visage de la marque:Le Bosphore : présentations, lives et Reels.</p>
+      </article>
+    </section>
+
+    <section class="rubrique" id="competences">
+      <h2>Compétences</h2>
+      <div class="deux-colonnes">
+        <article class="bloc">
+          <h3>Techniques</h3>
+          <ul>
+            <li>HTML5 : balises sémantiques et formulaires</li>
+            <li>CSS3 : Flexbox, Grid et responsive design</li>
+            <li>JavaScript : tableaux, objets, DOM et événements</li>
+          </ul>
+          <p class="a-completer">React,Node.js,Express,SQL,MYSQL,GitHub,Git</p>
+        </article>
+        <article class="bloc">
+          <h3>Personnelles</h3>
+          <p class="a-completer">Autonomie
+Curiosité
+Esprit d'équipe
+Communication avec les clients et les utilisateurs</p>
+          <p class="a-completer">À compléter : Arabe,Anglais,Français</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rubrique" id="projets">
+      <h2>Projets réalisés</h2>
+      <div class="deux-colonnes">
+        <article class="bloc projet">
+          <img src="../images/restaurant.jpg" alt="Aperçu de la page du restaurant" width="1200" height="750">
+          <h3><a href="../restaurant/index.html">Restaurant</a></h3>
+          <p>Une carte en photos et un formulaire de réservation.</p>
+        </article>
+        <article class="bloc projet">
+          <img src="../images/todo.jpg" alt="Aperçu de la liste de tâches" width="1200" height="750">
+          <h3><a href="../todo-list/index.html">To-Do List</a></h3>
+          <p>Une liste de tâches à ajouter, cocher et filtrer.</p>
+        </article>
+        <article class="bloc projet">
+          <img src="../images/convertisseur.jpg" alt="Aperçu du convertisseur" width="1200" height="750">
+          <h3><a href="../convertisseur/index.html">Convertisseur</a></h3>
+          <p>Des longueurs, des masses et des températures.</p>
+        </article>
+        <article class="bloc projet">
+          <img src="../images/jeu.jpg" alt="Aperçu du jeu" width="1200" height="750">
+          <h3><a href="../pierre-feuille-ciseaux/index.html">Pierre-Feuille-Ciseaux</a></h3>
+          <p>Un jeu contre l'ordinateur, en cinq points.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rubrique" id="associations">
+      <h2>Associations et activités</h2>
+      <article class="bloc">
+        <p class="a-completer">Vie associative:Membre de plusieurs clubs ; trésorière pour le mandat 2022.</p>
+      </article>
+    </section>
+
+    <section class="rubrique" id="contact">
+      <h2>Contact</h2>
+      <div class="deux-colonnes">
+        <address class="bloc">
+          <p>Manouba, Tunisie</p>
+          <p class="a-completer">jouiniislem753@gmail.com</p>
+          <p class="a-completer">https://github.com/ijittaa</p>
+        </address>
+        <form class="bloc" id="formulaire-contact" novalidate>
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="erreur-nom">
+            <p class="erreur" id="erreur-nom"></p>
+          </div>
+          <div class="champ">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erreur-email">
+            <p class="erreur" id="erreur-email"></p>
+          </div>
+          <div class="champ">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" aria-describedby="erreur-message"></textarea>
+            <p class="erreur" id="erreur-message"></p>
+          </div>
+          <button type="submit" class="bouton">Vérifier mon message</button>
+          <p class="confirmation" id="confirmation" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <a class="retour-haut" href="#accueil" aria-label="Retour en haut de la page">&uarr;</a>
+
+  </main>
+
+  <footer class="pied">
+    <p>Islem Jouini, L2 BIS, ESEN Manouba. TP de programmation web 2026-2027.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convertisseur de longueurs, de masses et de températures.">
+  <title>Convertisseur | Islem Jouini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="banniere">
+    <a class="retour" href="../index.html">Accueil</a>
+    <h1>Convertisseur</h1>
+    <p>Choisissez une catégorie, écrivez une valeur et lisez le résultat.</p>
+  </header>
+
+  <main class="page">
+    <section class="bloc" aria-label="Conversion">
+
+      <fieldset class="categories">
+        <legend>Catégorie</legend>
+        <label><input type="radio" name="categorie" value="longueur" checked><span>Longueur</span></label>
+        <label><input type="radio" name="categorie" value="masse"><span>Masse</span></label>
+        <label><input type="radio" name="categorie" value="temperature"><span>Température</span></label>
+      </fieldset>
+
+      <div class="champ">
+        <label for="valeur">Valeur</label>
+        <input type="text" id="valeur" autocomplete="off" value="1" aria-describedby="message">
+        <p class="erreur" id="message" role="status"></p>
+      </div>
+
+      <div class="unites">
+        <div class="champ">
+          <label for="unite-depart">De</label>
+          <select id="unite-depart"></select>
+        </div>
+        <button type="button" id="bouton-inverser" class="bouton">Inverser</button>
+        <div class="champ">
+          <label for="unite-arrivee">Vers</label>
+          <select id="unite-arrivee"></select>
+        </div>
+      </div>
+
+      <div class="resultat">
+        <label for="resultat">Résultat</label>
+        <output id="resultat" for="valeur unite-depart unite-arrivee"></output>
+        <p id="repere"></p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Islem Jouini, L2 BIS, ESEN Manouba. TP de programmation web 2026-2027.</p>
+  </footer>
+
+</body>
+</html>

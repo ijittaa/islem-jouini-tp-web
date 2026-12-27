@@ -1,0 +1,339 @@
+/* PROJET 1 : CV / PORTFOLIO */
+
+/* ---------- Variables ---------- */
+:root {
+  --couleur: #2456c9;
+  --couleur-claire: #e5edfc;
+  --fond: #f5f7fa;
+  --blanc: #ffffff;
+  --texte: #1f2937;
+  --texte-doux: #5b6472;
+  --bordure: #d9dee7;
+  --erreur: #b3261e;
+  --succes: #14714f;
+  --ombre: 0 4px 16px rgba(31, 41, 55, 0.1);
+}
+
+/* Mode sombre : la classe "sombre" est ajoutée au body par JavaScript */
+.sombre {
+  --couleur: #8fb0ff;
+  --couleur-claire: #26345c;
+  --fond: #141b2d;
+  --blanc: #1e2740;
+  --texte: #eef2fb;
+  --texte-doux: #b7c1d8;
+  --bordure: #37435f;
+  --erreur: #ffb4ab;
+  --succes: #86dcb8;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--couleur);
+  outline-offset: 3px;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blanc);
+  text-decoration: none;
+  background-color: var(--couleur);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bouton:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+.bloc {
+  padding: 1.5rem;
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+}
+
+.champ {
+  margin-bottom: 1rem;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: inherit;
+  background-color: var(--blanc);
+  border: 1px solid #8a94a6;
+  border-radius: 8px;
+}
+
+.champ .invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  color: var(--erreur);
+}
+
+.confirmation {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--succes);
+}
+
+/* ---------- En-tête et navigation ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 5%;
+  background-color: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.retour {
+  font-weight: 600;
+  color: var(--couleur);
+}
+
+/* Sur téléphone, le menu passe sur une deuxième ligne et défile */
+.navigation {
+  order: 3;
+  display: flex;
+  gap: 1.25rem;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.navigation a {
+  padding: 0.4rem 0;
+  color: var(--texte);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.navigation a:hover {
+  color: var(--couleur);
+  border-color: var(--couleur);
+}
+
+.bouton-theme {
+  padding: 0.45rem 1rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--couleur-claire);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sombre .bouton {
+  color: #141b2d;
+}
+
+/* ---------- Présentation ---------- */
+.couverture {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 5% 3rem;
+}
+
+.presentation {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* La photo remonte sur l'image de couverture */
+.photo {
+  width: 190px;
+  height: 190px;
+  margin-top: -95px;
+  object-fit: cover;
+  background-color: var(--blanc);
+  border: 6px solid var(--blanc);
+  border-radius: 50%;
+  box-shadow: var(--ombre);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+}
+
+.titre {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.25rem;
+  color: var(--couleur);
+}
+
+/* ---------- Rubriques ---------- */
+.rubrique {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.rubrique > h2 {
+  padding-bottom: 0.5rem;
+  font-size: 1.7rem;
+  border-bottom: 3px solid var(--couleur);
+}
+
+.bloc h3 {
+  margin-bottom: 0.4rem;
+}
+
+.bloc ul {
+  margin-bottom: 0.6rem;
+  padding-left: 1.2rem;
+}
+
+.date {
+  color: var(--texte-doux);
+}
+
+.a-completer {
+  font-style: italic;
+  color: var(--texte-doux);
+}
+
+.deux-colonnes {
+  display: grid;
+  gap: 1rem;
+}
+
+address {
+  font-style: normal;
+}
+
+.projet img {
+  margin-bottom: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+}
+
+.projet a {
+  color: var(--couleur);
+}
+
+/* ---------- Bouton retour en haut ----------
+   "sticky" le garde visible pendant la lecture du CV */
+.retour-haut {
+  position: sticky;
+  bottom: 1rem;
+  display: block;
+  width: 3rem;
+  margin: 2rem 0 0 auto;
+  font-size: 1.4rem;
+  line-height: 3rem;
+  text-align: center;
+  color: var(--blanc);
+  text-decoration: none;
+  background-color: var(--couleur);
+  border-radius: 50%;
+}
+
+.sombre .retour-haut {
+  color: #141b2d;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  margin-top: auto;
+  padding: 1.5rem 5%;
+  text-align: center;
+  color: var(--blanc);
+  background-color: var(--texte);
+}
+
+.sombre .pied {
+  color: var(--texte);
+  background-color: var(--blanc);
+}
+
+/* ---------- Tablette et ordinateur ---------- */
+@media (min-width: 700px) {
+  .presentation {
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+  }
+
+  .presentation div {
+    padding-top: 1.25rem;
+  }
+
+  .deux-colonnes {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1050px) {
+  .navigation {
+    order: 0;
+    width: auto;
+  }
+}

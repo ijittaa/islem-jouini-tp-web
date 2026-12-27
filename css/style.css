@@ -1,0 +1,185 @@
+/* PAGE D'ACCUEIL */
+
+/* --variables -- */
+:root {
+  --couleur: #24407f;
+  --couleur-claire: #e4eaf7;
+  --fond: #f5f7fa;
+  --blanc: #ffffff;
+  --texte: #1f2937;
+  --texte-doux: #5b6472;
+  --bordure: #d9dee7;
+  --erreur: #b3261e;
+  --succes: #14714f;
+  --ombre: 0 4px 16px rgba(31, 41, 55, 0.1);
+}
+
+/* base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--couleur);
+  outline-offset: 3px;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blanc);
+  text-decoration: none;
+  background-color: var(--couleur);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bouton:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+/* - en-tête ------ */
+.entete {
+  padding: 3.5rem 5%;
+  text-align: center;
+  color: var(--blanc);
+  background-color: var(--couleur);
+}
+
+.entete h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.entete p {
+  font-size: 1.15rem;
+}
+
+/* --- grille des projets --*/
+.grille {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 5%;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  box-shadow: var(--ombre);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(31, 41, 55, 0.18);
+}
+
+.carte-texte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.5rem;
+}
+
+.carte h2 {
+  font-size: 1.4rem;
+}
+
+.carte p {
+  color: var(--texte-doux);
+}
+
+
+.carte .bouton {
+  margin-top: auto;
+}
+
+
+.cv { --couleur: #2456c9; }
+.restaurant { --couleur: #14614a; }
+.todo { --couleur: #9a4a0c; }
+.convertisseur { --couleur: #0b6b78; }
+.jeu { --couleur: #a02060; }
+
+/* - carte d'informations -*/
+.infos {
+  padding: 1.5rem;
+  background-color: var(--couleur-claire);
+}
+
+.infos h2 {
+  margin-bottom: 1rem;
+}
+
+.infos dt {
+  color: var(--texte-doux);
+}
+
+.infos dd {
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+/*  pied de page */
+.pied {
+  margin-top: auto;
+  padding: 1.5rem 5%;
+  text-align: center;
+  color: var(--blanc);
+  background-color: var(--texte);
+}
+
+/*  tablette et ordinateur  */
+@media (min-width: 640px) {
+  .grille {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grille {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

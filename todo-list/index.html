@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Liste de tâches avec filtres et sauvegarde.">
+  <title>To-Do List | Islem Jouini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="banniere">
+    <a class="retour" href="../index.html">Accueil</a>
+    <h1>To-Do List</h1>
+    <p>Ajoutez vos tâches et cochez-les quand elles sont terminées.</p>
+  </header>
+
+  <main class="page">
+
+    <form id="formulaire-tache" class="bloc ajout" novalidate>
+      <label for="nouvelle-tache">Nouvelle tâche</label>
+      <div class="ajout-ligne">
+        <input type="text" id="nouvelle-tache" maxlength="120" autocomplete="off" placeholder="Réviser les tableaux" aria-describedby="erreur-tache">
+        <button type="submit" class="bouton">Ajouter</button>
+      </div>
+      <p class="erreur" id="erreur-tache" role="alert"></p>
+    </form>
+
+    <section class="bloc" aria-label="Liste des tâches">
+      <div class="resume">
+        <p role="status">
+          <strong id="nombre-restant">0</strong>
+          <span id="texte-restant">tâche restante</span>
+        </p>
+        <div class="filtres">
+          <button type="button" class="filtre actif" id="filtre-toutes" aria-pressed="true">Toutes</button>
+          <button type="button" class="filtre" id="filtre-actives" aria-pressed="false">Actives</button>
+          <button type="button" class="filtre" id="filtre-terminees" aria-pressed="false">Terminées</button>
+        </div>
+      </div>
+
+      <ul id="liste-taches" class="liste"></ul>
+      <p id="message-vide" class="message-vide"></p>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>Islem Jouini, L2 BIS, ESEN Manouba. TP de programmation web 2026-2027.</p>
+  </footer>
+
+</body>
+</html>

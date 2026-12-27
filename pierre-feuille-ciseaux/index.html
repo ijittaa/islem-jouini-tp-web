@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jeu Pierre-Feuille-Ciseaux contre l'ordinateur.">
+  <title>Pierre-Feuille-Ciseaux | Islem Jouini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="banniere">
+    <a class="retour" href="../index.html">Accueil</a>
+    <h1>Pierre-Feuille-Ciseaux</h1>
+    <p>Battez l'ordinateur : le premier à cinq points gagne.</p>
+  </header>
+
+  <main class="page">
+
+    <section class="bloc" aria-label="Partie en cours">
+      <div class="scores">
+        <div class="score">
+          <h2>Vous</h2>
+          <p class="valeur" id="score-joueur">0</p>
+          <div class="points" id="points-joueur" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <svg class="carte-jouee" id="carte-joueur" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        </div>
+        <div class="score">
+          <h2>Ordinateur</h2>
+          <p class="valeur" id="score-ordinateur">0</p>
+          <div class="points" id="points-ordinateur" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <svg class="carte-jouee" id="carte-ordinateur" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <p class="resultat" id="resultat" role="status">Choisissez votre coup.</p>
+
+      <div class="coups">
+        <button type="button" class="coup" id="bouton-pierre">
+          <svg viewBox="0 0 100 100" id="dessin-pierre" aria-hidden="true"><path class="forme" d="M20 78 L12 50 L30 24 L62 16 L88 38 L90 68 L70 86 L38 88 Z"/><path class="trait" d="M30 24 L46 46 L88 38 M46 46 L38 88"/></svg>
+          <span>Pierre</span>
+        </button>
+        <button type="button" class="coup" id="bouton-feuille">
+          <svg viewBox="0 0 100 100" id="dessin-feuille" aria-hidden="true"><path class="forme" d="M22 10 H62 L80 28 V90 H22 Z"/><path class="trait" d="M62 10 V28 H80 M34 44 H68 M34 58 H68 M34 72 H56"/></svg>
+          <span>Feuille</span>
+        </button>
+        <button type="button" class="coup" id="bouton-ciseaux">
+          <svg viewBox="0 0 100 100" id="dessin-ciseaux" aria-hidden="true"><path class="lame" d="M34 64 L74 10 M66 64 L26 10"/><circle class="anneau" cx="27" cy="75" r="13"/><circle class="anneau" cx="73" cy="75" r="13"/></svg>
+          <span>Ciseaux</span>
+        </button>
+      </div>
+      <button type="button" class="bouton" id="bouton-recommencer">Recommencer la partie</button>
+    </section>
+
+    <section class="bloc">
+      <h2>Historique des manches</h2>
+      <p id="historique-vide">Aucune manche jouée pour le moment.</p>
+      <ol class="historique" id="liste-historique"></ol>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>Islem Jouini, L2 BIS, ESEN Manouba. TP de programmation web 2026-2027.</p>
+  </footer>
+
+</body>
+</html>
